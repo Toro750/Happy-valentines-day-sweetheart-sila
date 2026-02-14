@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Sila | My Valentine</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;500&display=swap');
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0f0f0f; /* Pure Luxury Black */
+            color: #e0c097; /* Champagne Gold */
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- Elegant Background --- */
+        .stars {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #1a0b0b 0%, #000 100%);
+            z-index: -1;
+        }
+
+        /* --- Header --- */
+        header {
+            margin-top: 40px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            letter-spacing: 5px;
+            color: #d4af37;
+            margin: 0;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* --- Luxury Gift Box --- */
+        #gift-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .luxury-box {
+            width: 120px;
+            height: 120px;
+            background: #5e0b15;
+            position: relative;
+            border: 1px solid #d4af37;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .luxury-box:active { transform: scale(0.95); }
+
+        .ribbon-v {
+            position: absolute;
+            width: 20px; height: 100%;
+            background: #d4af37;
+            left: 50%; transform: translateX(-50%);
+        }
+
+        .box-lid {
+            position: absolute;
+            width: 130px; height: 30px;
+            background: #7b0d1d;
+            top: -10px; left: -5px;
+            border: 1px solid #d4af37;
+            z-index: 2;
+        }
+
+        /* --- Bouquet (Hidden Initially) --- */
+        #main-content {
+            display: none;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            padding: 20px 0;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .flower-visual {
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin-bottom: 30px;
+        }
+
+        /* Realistic Rose Design */
+        .rose-svg {
+            width: 100px;
+            filter: drop-shadow(0 0 10px rgba(123, 13, 29, 0.8));
+            animation: sway 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes sway {
+            from { transform: rotate(-5deg) translateY(0); }
+            to { transform: rotate(5deg) translateY(-10px); }
+        }
+
+        /* --- Message Box --- */
+        .message-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 25px;
+            border-radius: 5px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+        }
+
+        .quote {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .turkish-bold {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            color: #d4af37;
+            display: block;
+        }
+
+        footer {
+            padding: 20px;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(212, 175, 55, 0.5);
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .shake { animation: shake 0.4s ease-in-out; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+
+    <header>
+        <h1>SILA</h1>
+    </header>
+
+    <div id="gift-wrapper">
+        <div class="luxury-box" id="box" onclick="handleOpen()">
+            <div class="box-lid"></div>
+            <div class="ribbon-v"></div>
+        </div>
+        <p id="hint" style="font-size: 0.8rem; letter-spacing: 2px;">CLICK TO UNWRAP</p>
+    </div>
+
+    <div id="main-content">
+        <div class="flower-visual">
+            <svg class="rose-svg" viewBox="0 0 100 100">
+                <path d="M50 50 Q70 10 90 50 T50 90 T10 50 T50 10" fill="#5e0b15" />
+                <path d="M50 50 Q60 20 80 50 T50 80 T20 50 T50 20" fill="#7b0d1d" />
+                <circle cx="50" cy="50" r="10" fill="#a41324" />
+                <rect x="48" y="70" width="4" height="60" fill="#1a331a" />
+            </svg>
+        </div>
+
+        <div class="message-box">
+            <p class="quote">
+                "You are my Valentine today, tomorrow, and every moment in between. 
+                Distance cannot dim the elegance of what we share."
+            </p>
+            <span class="turkish-bold">Seni Çok Seviyorum</span>
+        </div>
+    </div>
+
+    <footer id="footer">Made with love by Catty</footer>
+
+    <script>
+        let clickCount = 0;
+        function handleOpen() {
+            clickCount++;
+            const box = document.getElementById('box');
+            const hint = document.getElementById('hint');
+            
+            box.classList.remove('shake');
+            void box.offsetWidth;
+            box.classList.add('shake');
+
+            if(clickCount >= 3) {
+                document.getElementById('gift-wrapper').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                document.body.style.overflowY = 'auto'; // Enable scroll if needed
+            } else {
+                hint.innerText = (3 - clickCount) + " TAPS REMAINING";
+            }
+        }
+    </script>
+</body>
+</html>
